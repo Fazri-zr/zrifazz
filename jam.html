@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Jam Digital Besar</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #111, #000);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #00ffcc;
+        }
+
+        .clock {
+            font-size: 15vw;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-shadow:
+                0 0 10px rgba(0,255,204,0.6),
+                0 0 30px rgba(0,255,204,0.4);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .date {
+            position: absolute;
+            bottom: 40px;
+            font-size: 2vw;
+            color: #ffffffaa;
+        }
+
+        @media (max-width: 600px) {
+            .clock {
+                font-size: 22vw;
+            }
+            .date {
+                font-size: 4vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date"></div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            let hours = now.getHours().toString().padStart(2, '0');
+            let minutes = now.getMinutes().toString().padStart(2, '0');
+            let seconds = now.getSeconds().toString().padStart(2, '0');
+
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById("clock").textContent = timeString;
+
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            document.getElementById("date").textContent =
+                now.toLocaleDateString('id-ID', options);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
